@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    --med-primary: #0f766e;
+    --med-primary-dark: #115e59;
+    --med-accent: #0ea5e9;
+    --med-surface: #f4f9f9;
+    --med-ink: #0f172a;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--med-surface);
+    color: var(--med-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-prescription,
+  .printable-prescription * {
+    visibility: visible;
+  }
+  .printable-prescription {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,13 +1,13 @@
 @echo off
-
-start "Backend - Spring Boot" cmd /k "cd backend && title Backend Server && mvnw spring-boot:run"
-
-timeout /t 3 /nobreak >nul
-
-start "Frontend - Vite React" cmd /k "cd frontend && title Frontend Server && npm run dev"
-
+title MedCare HMS Launcher
+echo ========================================================================
+echo   MedCare HMS - He thong Quan ly Phong kham & Dat lich Kham Thong Minh
+echo ========================================================================
 echo.
-echo   - Backend chay o: http://localhost:8080
-echo   - Frontend chay o: http://localhost:5173
-echo   (Cam tat 2 cua so hien len)
+start "MedCare HMS Backend (8084)" cmd /k "cd /d %~dp0backend && mvnw.cmd spring-boot:run"
+timeout /t 4 /nobreak >nul
+start "MedCare HMS Frontend (5177)" cmd /k "cd /d %~dp0frontend && npm run dev"
+echo   - Backend API : http://localhost:8084/api/v1/health
+echo   - Frontend UI : http://localhost:5177
+echo   (Hay cau hinh file .env truoc khi khoi chay; xem .env.example)
 pause
